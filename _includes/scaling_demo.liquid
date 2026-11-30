@@ -1,0 +1,79 @@
+<figure class="demo-card" id="scaling-demo">
+  <div aria-hidden="true">
+    <p class="demo-title">Chocolate chip cookies</p>
+    <p class="stepper">
+      <span class="stepper-button" data-dir="-1">&minus;</span>
+      <span class="stepper-value"><span class="demo-servings">24</span> cookies</span>
+      <span class="stepper-button" data-dir="1">+</span>
+    </p>
+    <ul class="ingredient-list">
+      <li><span class="amount" data-base="280" data-unit="g">280 g</span> flour</li>
+      <li><span class="amount" data-base="225" data-unit="g">225 g</span> butter</li>
+      <li><span class="amount" data-base="200" data-unit="g">200 g</span> brown sugar</li>
+      <li><span class="amount" data-base="2" data-unit="">2</span> eggs</li>
+      <li><span class="amount" data-base="1" data-unit="tsp">1 tsp</span> baking soda</li>
+      <li><span class="amount" data-base="340" data-unit="g">340 g</span> chocolate chips</li>
+    </ul>
+  </div>
+  <figcaption class="muted-text smaller">
+    Demo, plays on its own. Change the serving count and every amount follows.
+  </figcaption>
+</figure>
+
+<script>
+  (function () {
+    var demo = document.getElementById("scaling-demo");
+    if (!demo) return;
+    var base = 24;
+    // Serving counts to step through; a repeated value is a pause.
+    var path = [24, 24, 24, 18, 12, 12, 12, 18, 24, 30, 36, 36, 36, 30];
+    var servingsEl = demo.querySelector(".demo-servings");
+    var amounts = demo.querySelectorAll(".amount");
+    var buttons = demo.querySelectorAll(".stepper-button");
+
+    // Small counts read as kitchen fractions (quarters), grams as whole numbers.
+    function format(value, unit) {
+      if (unit === "g") return Math.round(value) + " g";
+      var quarters = Math.round(value * 4);
+      var whole = Math.floor(quarters / 4);
+      var part = ["", "1/4", "1/2", "3/4"][quarters % 4];
+      var text = whole && part ? whole + " " + part : (whole || part || "0");
+      return unit ? text + " " + unit : String(text);
+    }
+
+    function show(servings, dir) {
+      servingsEl.textContent = servings;
+      buttons.forEach(function (b) {
+        b.classList.toggle("pressed", dir !== 0 && Number(b.dataset.dir) === dir);
+      });
+      amounts.forEach(function (el) {
+        var text = format(Number(el.dataset.base) * servings / base, el.dataset.unit);
+        if (el.textContent === text) return;
+        el.textContent = text;
+        el.classList.remove("changed");
+        void el.offsetWidth; // restart the flash animation
+        el.classList.add("changed");
+      });
+    }
+
+    var index = 0;
+    var timer = null;
+    function tick() {
+      var prev = path[index];
+      index = (index + 1) % path.length;
+      var next = path[index];
+      show(next, Math.sign(next - prev));
+    }
+    function start() { if (!timer) timer = setInterval(tick, 700); }
+    function stop() { clearInterval(timer); timer = null; }
+
+    // Only run while on screen.
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        entries[0].isIntersecting ? start() : stop();
+      }).observe(demo);
+    } else {
+      start();
+    }
+  })();
+</script>

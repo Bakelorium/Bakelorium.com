@@ -559,6 +559,85 @@ footer.site-footer a {
   text-decoration: underline;
 }
 
+/* Self-playing demo card (e.g. the recipe scaling demo). */
+
+.demo-card {
+  margin: 1rem 0 0;
+  padding: 0.9rem 1rem;
+  background: var(--bg);
+  border: 1px solid var(--surface-alt);
+  border-radius: 0.5rem;
+}
+
+.demo-title {
+  margin: 0 0 0.5rem;
+  font-weight: bold;
+  color: var(--accent);
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 0.6rem;
+}
+
+.stepper-button {
+  display: inline-grid;
+  place-items: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 999px;
+  font-weight: bold;
+  color: var(--accent);
+  background: var(--surface-alt);
+  transition: background 0.15s, color 0.15s, transform 0.15s;
+}
+
+.stepper-button.pressed {
+  color: var(--bg);
+  background: var(--accent-2);
+  transform: scale(0.9);
+}
+
+.stepper-value {
+  min-width: 6.5rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.ingredient-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ingredient-list li {
+  padding: 0.15rem 0;
+}
+
+.amount {
+  display: inline-block;
+  min-width: 4.5rem;
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+  border-radius: 0.25rem;
+}
+
+.amount.changed {
+  animation: amount-flash 0.6s ease-out;
+}
+
+@keyframes amount-flash {
+  from { background: var(--honey); }
+  to { background: transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .amount.changed { animation: none; }
+  .stepper-button { transition: none; }
+}
+
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: var(--espresso);
