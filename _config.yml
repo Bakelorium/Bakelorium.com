@@ -41,3 +41,4 @@ exclude:
   - README.md
   - vendor/
   - .bundle/
+  - test/

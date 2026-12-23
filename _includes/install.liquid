@@ -1,0 +1,47 @@
+{% comment %}
+  /install/ -- where the business card's QR code and printed URL land
+  (?s=business-card or ?s=bc; the page ignores the parameter). Shows the
+  visitor's detected platform first, then every platform. Entries come from
+  _data/install_platforms.yml; an empty url renders a disabled button.
+{% endcomment %}
+
+<section class="hero" id="top-header-block">
+  <h1>{{ site.title }}</h1>
+  <p class="subtitle-line narrow-top-margin">{{ site.pronunciation }}</p>
+  {% include icon.liquid %}
+  <p class="pill pill-badge coming-soon">Coming soon</p>
+  <p class="description">Links will work here as each version is released.</p>
+</section>
+
+<section class="info-band install-detected" id="install-detected" hidden>
+  <h2 class="band-heading">For your device</h2>
+  <div class="install-detected-slot"></div>
+</section>
+
+<section class="info-band" id="install-all">
+  <h2 class="band-heading">All platforms</h2>
+  <ul class="install-list">
+    {% for p in site.data.install_platforms %}
+    <li class="install-item" data-platform="{{ p.id }}">
+      <span class="install-name">{{ p.name }}</span>
+      <span class="muted-text install-note">{{ p.note }}</span>
+      {% if p.url != "" %}
+      <a class="pill pill-link install-button" href="{{ p.url }}">{{ p.store }}</a>
+      {% else %}
+      <span class="pill pill-link install-button is-disabled" aria-disabled="true"
+        title="Not released yet">{{ p.store }}</span>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<p class="feedback-link">
+  <a href="{{ "/" | relative_url }}">More about Bakelorium</a>
+</p>
+
+<script src="{{ "/assets/install.js" | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script>
+  showDetectedPlatform(document, detectPlatform(
+    navigator.userAgent, navigator.platform, navigator.maxTouchPoints));
+</script>

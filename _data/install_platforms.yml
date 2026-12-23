@@ -1,0 +1,28 @@
+# Install targets for /install/, in display order. Leave `url` empty until
+# the listing exists: the page then shows the entry with a disabled button.
+# Fill it in and the button goes live; nothing else needs to change.
+- id: android
+  name: Android
+  store: Google Play
+  url: ""
+  note: First to launch
+- id: ios
+  name: iPhone and iPad
+  store: App Store
+  url: ""
+  note: Planned after Android
+- id: windows
+  name: Windows 10+
+  store: Download
+  url: ""
+  note: Planned after Android
+- id: macos
+  name: macOS
+  store: Download
+  url: ""
+  note: Planned after Android
+- id: linux
+  name: Linux
+  store: Download
+  url: ""
+  note: Planned after Android

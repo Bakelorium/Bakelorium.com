@@ -20,6 +20,7 @@
   </figcaption>
 </figure>
 
+<script src="{{ "/assets/scaling.js" | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <script>
   (function () {
     var demo = document.getElementById("scaling-demo");
@@ -31,23 +32,14 @@
     var amounts = demo.querySelectorAll(".amount");
     var buttons = demo.querySelectorAll(".stepper-button");
 
-    // Small counts read as kitchen fractions (quarters), grams as whole numbers.
-    function format(value, unit) {
-      if (unit === "g") return Math.round(value) + " g";
-      var quarters = Math.round(value * 4);
-      var whole = Math.floor(quarters / 4);
-      var part = ["", "1/4", "1/2", "3/4"][quarters % 4];
-      var text = whole && part ? whole + " " + part : (whole || part || "0");
-      return unit ? text + " " + unit : String(text);
-    }
-
     function show(servings, dir) {
       servingsEl.textContent = servings;
       buttons.forEach(function (b) {
         b.classList.toggle("pressed", dir !== 0 && Number(b.dataset.dir) === dir);
       });
       amounts.forEach(function (el) {
-        var text = format(Number(el.dataset.base) * servings / base, el.dataset.unit);
+        var amount = scaleAmount(Number(el.dataset.base), base, servings);
+        var text = formatAmount(amount, el.dataset.unit);
         if (el.textContent === text) return;
         el.textContent = text;
         el.classList.remove("changed");
