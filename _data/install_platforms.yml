@@ -13,16 +13,16 @@
   note: Planned after Android
 - id: windows
   name: Windows 10+
-  store: Download
+  store: Coming Soon
   url: ""
-  note: Planned after Android
+  note: Planned
 - id: macos
   name: macOS
-  store: Download
+  store: Coming Soon
   url: ""
-  note: Planned after Android
+  note: Planned
 - id: linux
   name: Linux
-  store: Download
+  store: Coming Soon
   url: ""
-  note: Planned after Android
+  note: Planned
